@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 
+import { FINAL_AVAILABLE } from "./index.ts";
+
 import { displayValue, readDiagnostics, type Callable } from "./diagnostics.ts";
 
 const callable = (methods: Record<string, unknown>): Callable =>
@@ -97,7 +99,7 @@ describe("the validator checklist", () => {
     expect(args["original"]).toEqual({ op_id: 0 });
   });
 
-  it("shows whether the 11 contract accepted a manifest", async () => {
+  it.skipIf(!FINAL_AVAILABLE)("shows whether the 11 contract accepted a manifest", async () => {
     const base = {
       manifest_verified: true,
       context_verified: true,
@@ -120,7 +122,7 @@ describe("the validator checklist", () => {
     expect(missing.find((item) => item.id === "accepted")?.ok).toBe(false);
   });
 
-  it("still shows the 12 checklist before the operation was executed", async () => {
+  it.skipIf(!FINAL_AVAILABLE)("still shows the 12 checklist before the operation was executed", async () => {
     const results = await readDiagnostics(
       callable({
         evidence_verified: true,
@@ -138,7 +140,7 @@ describe("the validator checklist", () => {
     expect(results.find((item) => item.id === "evidence")?.ok).toBe(true);
   });
 
-  it("does not break the checklist when a read fails", async () => {
+  it.skipIf(!FINAL_AVAILABLE)("does not break the checklist when a read fails", async () => {
     const results = await readDiagnostics(
       { executed_payload: async () => { throw new Error("rpc down"); } },
       12,
@@ -148,7 +150,7 @@ describe("the validator checklist", () => {
     expect(results.find((item) => item.id === "executed")?.ok).toBe(false);
   });
 
-  it("requires the 12 executed payload to belong to another owner", async () => {
+  it.skipIf(!FINAL_AVAILABLE)("requires the 12 executed payload to belong to another owner", async () => {
     const base = {
       evidence_verified: true,
       rewritten: true,

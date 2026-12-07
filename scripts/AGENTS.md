@@ -9,7 +9,7 @@ Commands below start from the repository root.
 | `./scripts/ci.sh scripts` | Local probes with a simulated CLI; no network |
 | `./scripts/keeper.sh --plan` | Lists record targets, no network |
 | `./scripts/new-level.sh ...` | Creates files and changes the catalog/crates |
-| `./scripts/deploy.sh` | Build, upload, deploy, record and bindings; writes to the network |
+| `./scripts/deploy.sh` | Build, upload, deploy, record and bindings; writes to the network. `--skip-season` leaves the season NFT out (its constructor is immutable and takes the case list, so deploy it only once every level is registered) |
 | `./scripts/exploit.sh <id>` | Creates and solves an instance on the network |
 | `./scripts/keeper.sh` | Sends transactions to extend TTL |
 | `node scripts/ui-check.cjs [--sign] [--level 10\|11\|12]` | Checks the levels 10–12 UI in the browser; `--sign` runs the exploit with a local signature |

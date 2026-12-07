@@ -337,6 +337,7 @@ pub trait BreakerCoreInterface {
     fn instances(env: Env, player: Address, level_id: u32) -> soroban_sdk::Vec<Address>;
     fn is_completed(env: Env, player: Address, level_id: u32) -> bool;
     fn can_access(env: Env, player: Address, level_id: u32) -> bool;
+    fn renew(env: Env, player: Address);
 }
 
 pub mod errors {

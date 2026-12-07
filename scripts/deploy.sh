@@ -15,6 +15,7 @@ W=contracts/target/wasm32v1-none/release
 FRESH=0
 FORCE=""
 OPEN_PROGRESSION=0
+SKIP_SEASON=0
 while [ $# -gt 0 ]; do
     case "$1" in
         --fresh)
@@ -24,9 +25,11 @@ while [ $# -gt 0 ]; do
             FORCE="$(level_id_or_die "$2")"; shift 2 ;;
         --open-progression)
             OPEN_PROGRESSION=1; shift ;;
+        --skip-season)
+            SKIP_SEASON=1; shift ;;
         *)
             echo "✗ unknown argument: $1" >&2
-            echo "  usage: ./scripts/deploy.sh [--fresh] [--force <level-id>] [--open-progression]" >&2
+            echo "  usage: ./scripts/deploy.sh [--fresh] [--force <level-id>] [--open-progression] [--skip-season]" >&2
             exit 1 ;;
     esac
 done
@@ -391,20 +394,27 @@ while IFS=$'\t' read -r id slug label aux prerequisites; do
 echo
 
 echo "── NFT da temporada ──────────────────────────────────────────"
-upload_wasm breaker_season "$W/breaker_credentials.wasm"
-H_SEASON="$UPLOADED"
-if [ "$FRESH" = 0 ] && already_have '.contracts.breaker_season.id'; then
-    echo "  ↷ breaker_season: already deployed" >&2
+# The season's constructor is immutable and takes the case list: deploying it before the last
+# levels are registered would freeze it with the wrong list. A later run without this flag
+# deploys it with the full manifest.
+if [ "$SKIP_SEASON" = 1 ]; then
+    echo "  ↷ breaker_season: skipped (--skip-season); deploy it once every level is registered" >&2
 else
-    CASES="$(jq -c '[.levels[].id]' "$MANIFEST")"
-    SEASON_URI="${SEASON_URI:-data:application/json;base64,$(base64 -w0 "$HERE/scripts/nft/season-01.json")}"
-    deploy breaker_season "$H_SEASON" \
-        --admin "$ADMIN" \
-        --core "$CORE" \
-        --cases "$CASES" \
-        --name "Breaker — Season 01" \
-        --symbol "BREAKER-S1" \
-        --uri "$SEASON_URI"
+    upload_wasm breaker_season "$W/breaker_credentials.wasm"
+    H_SEASON="$UPLOADED"
+    if [ "$FRESH" = 0 ] && already_have '.contracts.breaker_season.id'; then
+        echo "  ↷ breaker_season: already deployed" >&2
+    else
+        CASES="$(jq -c '[.levels[].id]' "$MANIFEST")"
+        SEASON_URI="${SEASON_URI:-data:application/json;base64,$(base64 -w0 "$HERE/scripts/nft/season-01.json")}"
+        deploy breaker_season "$H_SEASON" \
+            --admin "$ADMIN" \
+            --core "$CORE" \
+            --cases "$CASES" \
+            --name "Breaker — Season 01" \
+            --symbol "BREAKER-S1" \
+            --uri "$SEASON_URI"
+    fi
 fi
 echo
 

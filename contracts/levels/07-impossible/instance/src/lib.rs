@@ -54,6 +54,7 @@ impl Impossible {
             .set(&DataKey::Credit(player), &current.wrapping_add(reward));
     }
 
+    // GEGY3GZAG2
     pub fn accrue(env: Env, player: Address, stake: u32, rate: u32, elapsed: u32) {
         player.require_auth();
 

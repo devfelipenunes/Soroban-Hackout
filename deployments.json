@@ -11,174 +11,135 @@
   },
   "contracts": {
     "breaker_core": {
-      "wasm_hash": "d4c30064c1247b270b94f9bcd641596cb3e5450a7ed8a097dff113a94cd51acf",
-      "id": "CA5VQHGYDOWKQR445K2QHMCZDBIWAJ2WMI6RFMSGWKM2OTC2ZU4GZZBO"
+      "wasm_hash": "856f1dfd315ce49a6d89344e6ec7f57da4844a3d94d05b62e406e9d521463080",
+      "id": "CDTHQ2SJLZ55PWF2UGGAFFQR6YPOOFBU4T6IICVFFRNJUNVFCC4GYTGU"
     },
     "breaker_level_00_counter": {
       "wasm_hash": "1c9aafbb6e59814999f320b0348b253cbd2ac140ac48c0267b110fdb9e24dc28"
     },
     "breaker_level_00_validator": {
       "wasm_hash": "f5295dc258b5abd201a89b9e1ceb2ab71ba4cee78044d324d128b16dff32f5a4",
-      "id": "CBMBBAAUSCSOFOENUDFZEE5OIR67CFLU2QEZMFWELB2GEKRDFACMD3MU"
+      "id": "CCDJJYSL5D324NUSVDEOVXMTNVZM62E64NYUAYRBBRGZRZ7HJT7DY6OZ"
     },
     "breaker_level_01_noentry": {
       "wasm_hash": "f6a714eda7f3dd192e54b1f89451f368974c784c2d5c9537c4b1f32c58890287"
     },
     "breaker_level_01_validator": {
       "wasm_hash": "51c5bed96aea7b23ed670ea53c8f8b05a1825ab85fc715cca9a655acd17c1126",
-      "id": "CDV7Y6K6KMM6BL5VHTWS4KNXDTWLCDZHBCTUEJEUTOKDH6JTJBRFCHJV"
+      "id": "CA6DDAV7JFN3SPRGDDLLSVTYHVCCPLOFFNEAGPCYZYEFVPMQED47YQVM"
     },
     "breaker_level_02_deadman": {
       "wasm_hash": "6f853b22bb55f459bce9be509ca58504eda435ca61069ca8ada91f1ad73a0424"
     },
     "breaker_level_02_validator": {
       "wasm_hash": "0f6380731abbe08cd5667b62b0b1f94d2867cedc4f08822cf50734467b54cb57",
-      "id": "CCI77Z3AUQS5CK5HUPYU7PRBTNILHXIK6IAL3VE4TJ3432RMTWSAU7SX"
+      "id": "CDIXXKYSJQSTDRBVZRFL3JMFKOKQNXLV3QVQ7A3VSQVZDVVOKZSBO33Z"
     },
     "breaker_level_03_warehouse": {
       "wasm_hash": "dcb6fd7589b902a7454b7ba392f6663c5f93cc26528fe970ea7f5ad79a821601"
     },
     "breaker_level_03_validator": {
       "wasm_hash": "9ba3592030b5fc625343ff44b1a6847c46ca2ac3c6e6bbd02a9dd26bc0385b95",
-      "id": "CDVVRPI3TPEWDA6GUQ6PFBL5Y344QZWVTEYATMO42NR76HDMVV5FZR3R"
+      "id": "CCLIK46YZENLMGJAJIII7DFUJXKRXH4I2UEA63OY43X2Z6ZF2UDVPIZB"
     },
     "breaker_level_04_forgotten": {
       "wasm_hash": "1b8938b2c26e7405af6285c620643b6b0b06192e35e02a714e372c46fbd125b8"
     },
     "breaker_level_04_validator": {
       "wasm_hash": "1f8418c56db069c7117c16f9a2ad497911689a7042a2fb6b2bb95775b8e74b9f",
-      "id": "CD4G65T3KAQNJUCAVIZSQF6AOGBJ7OMJ7HG644ZW44PPOKF3X6MPUNCH"
+      "id": "CAVQ3FUMN3V2PCFUJG6J36ID6SMKDJIZPSG2USB4QSPZ5OVJIUIFUTF3"
     },
     "breaker_level_05_custodian": {
       "wasm_hash": "fd44da10e596b124266f031f0e36b90bf96d5a0052a47fc3d155d5b8ba178362"
     },
     "breaker_level_05_validator": {
       "wasm_hash": "0196153009578e5f1c5480c891416c36a0dbaa29c1649fd4160ca311aa0aff12",
-      "id": "CA27XBZGMXTCQ7K473WMXMG3R2GXKFTZC6FHZ7TZORV3IEQ2HYJ4B5AR"
+      "id": "CB5EUT5KKULJ7N22S2SJYQCYDHRJMY4ZCUBCKBCYYCNGGFYVMBNCHS2S"
     },
     "breaker_level_06_investigator": {
       "wasm_hash": "2b0ed179aee1241a71e4d6ff3cce81e8b9b12f62d58d2dd67c34e6a24a18f01c"
     },
     "breaker_level_06_validator": {
       "wasm_hash": "d0a3f4060ea2d16c6042b0948533f13e01f8b8b773ea93e843bf9e2234bcfe91",
-      "id": "CCHZ23MSVS3HEU3U7VR5GCNIA7D2ZCBFYSHKENZUSCMFODYM7P5S6TTT"
+      "id": "CA626PV2VLYJEC7DFO2QXLOMW6KF225N3LLEEPV6ZB2EKWQSTQXQGLQA"
     },
     "breaker_level_06_decoder": {
       "wasm_hash": "b19afc220cfe72ce0876ab3b46eac9d47c1755cf635a2a52b01a4a35030b9e73",
-      "id": "CCZRZBIQTRM5ZHKUHNTDHKPIYPAZ5JWARCL2ZY25FIB356IB3SV3H47D"
+      "id": "CBAHJB5KSHPOV6JTEFQUOWVHZS7BHFCFGYABRBV3VFYFISHWWIRQ3GWF"
     },
     "breaker_level_07_impossible": {
       "wasm_hash": "021f3702555b24de67f5fbcb45ab2bfef5643aa6feabd9b7c6ffa29fa71264fd"
     },
     "breaker_level_07_validator": {
       "wasm_hash": "6a2924a23799cdb773d3963810b4fc466596969b4a68c9c9e582c63f171649f7",
-      "id": "CAPA32V3GMYL7FA6WRKQJGJYQNYF6RD2IYVKM3C7ZR5YI7IDTHZFZG2B"
+      "id": "CBK7Z6Q2NGXZVUVNSZNIUXFFJ6AV3H5ED35UUXDDMVL2C2R6DWNCL33K"
     },
     "breaker_level_08_sector": {
       "wasm_hash": "3de5880dfbe977d0270f7eba5997a41ac94508a3fc6c3d761181ced887245e1c"
     },
     "breaker_level_08_validator": {
       "wasm_hash": "2e3e60b2e9b35b274e6a2569b01e4620c06155328871f333fd26b8f5ca87cf98",
-      "id": "CD7BMUCLQWRN4OJTGGSDS3XDU5MZSV3VBDXHGTSQQMUEBOZ5NHS4LMTX"
+      "id": "CDBPFYNV4BDFJHEFTQQ42HTPCNGPNKLE2PPZ3VBGR2WAWUZK7HLGNV3Z"
     },
     "breaker_level_09_oracle": {
       "wasm_hash": "7c6f2adf43cd641326d6e28a8d536600bf957859f5217daff057e7d2180b397d"
     },
     "breaker_level_09_validator": {
       "wasm_hash": "0dbb8d47ce5af64b72091a63769e78a9e1fa453ade7b3743054c6043f7235a5b",
-      "id": "CBY3LXVBM6GZ5ZOCDYEXS3ZCFGWW4FX4TAULSIZ5MJXWTS4LTLNRAC3S"
+      "id": "CBA6P4G73665SZHZOE6BBCI4ALSHHPRHF2O3LXIMXLPBYUOGMW2T2IC4"
     },
     "breaker_level_10_steal": {
       "wasm_hash": "17ad97162fa140005b7b93a10976a9efc0b23451cd5a6c997606713a2dd3225e"
     },
     "breaker_level_10_validator": {
       "wasm_hash": "45caed79161a1d9102b56632c94600fbfbc634bd880324bae2451f1c5a0e2908",
-      "id": "CCC5CHKROXW7MIDJG7KODWXJSBBJDIT3OZS4HIETBMI3MXUSAWALLAGF"
-    },
-    "breaker_level_11_rewrite": {
-      "wasm_hash": "678c314495fb197fcfbb0171fda1db12aff4933a42a91679f2882cc1dd7f5a8e"
-    },
-    "breaker_level_11_validator": {
-      "wasm_hash": "66b8570488d8a30ccfd582c0e6a5b788ec6f2c84fb603446c17ee824aa500e18",
-      "id": "CBBOX7BAMOYJGQB7ADODYGFFGA77OQVLJKJHJ6OQGMBY6WWAMMGVZ6XV"
-    },
-    "breaker_level_11_decoder": {
-      "wasm_hash": "647af0df34dd25abdd26ee908797257bae6d18f4fcb82685dbec9a8fc2ea8d0e",
-      "id": "CD6AVLOSEOBL5WBZBZFPQ4H7XP45WURFXWA4766K3MJYOSA4LRNIOBBR"
-    },
-    "breaker_level_12_architect": {
-      "wasm_hash": "8e4f24c7fa9d71737e58f5ded4b0558727b1d83675cadc1c9e04d88357c011ee"
-    },
-    "breaker_level_12_validator": {
-      "wasm_hash": "0b9f9f36c132251ae20cabdb675598d0c006911e0f542d31b11f4ab9a4c08f9d",
-      "id": "CAO7Z7Q45QXMNHXY4A6WS2TI3XWOW7H6BOLOSA7MR24N4OM45IIPUTCE"
-    },
-    "breaker_season": {
-      "wasm_hash": "57c7fcf84f76646f872f8b920854408f9bf564d806cbbafda34e90f85c7fdc0f",
-      "id": "CCJGOZSKR3J5VFAKNBYCR7MOONPH6OSATUAWSBLL3QJNHYUZEDBT57V3"
+      "id": "CC24D5JJ6P6DKUUPQXSZO2X3HBAPW6EPKVEZONVUT4BCNQ3RTT4NEWT4"
     }
   },
   "levels": {
     "0": {
       "registered": "true",
-      "core": "CA5VQHGYDOWKQR445K2QHMCZDBIWAJ2WMI6RFMSGWKM2OTC2ZU4GZZBO",
-      "previous_wasm_hash": "ab80fdbc9371dfad1ac1350a39c202ee74bcbc794f767b99d021698b8f4bac20"
+      "core": "CDTHQ2SJLZ55PWF2UGGAFFQR6YPOOFBU4T6IICVFFRNJUNVFCC4GYTGU"
     },
     "1": {
       "registered": "true",
-      "core": "CA5VQHGYDOWKQR445K2QHMCZDBIWAJ2WMI6RFMSGWKM2OTC2ZU4GZZBO",
-      "previous_wasm_hash": "440df40b8723b2e19a5718550cbc3f18da873e0b6e009040bdf37d51cb750b8f"
+      "core": "CDTHQ2SJLZ55PWF2UGGAFFQR6YPOOFBU4T6IICVFFRNJUNVFCC4GYTGU"
     },
     "2": {
       "registered": "true",
-      "core": "CA5VQHGYDOWKQR445K2QHMCZDBIWAJ2WMI6RFMSGWKM2OTC2ZU4GZZBO"
+      "core": "CDTHQ2SJLZ55PWF2UGGAFFQR6YPOOFBU4T6IICVFFRNJUNVFCC4GYTGU"
     },
     "3": {
       "registered": "true",
-      "core": "CA5VQHGYDOWKQR445K2QHMCZDBIWAJ2WMI6RFMSGWKM2OTC2ZU4GZZBO",
-      "previous_wasm_hash": "b89d2107b78551e7d16ca2083789eb77b7fa434608497ccbda0be96e0220f79b"
+      "core": "CDTHQ2SJLZ55PWF2UGGAFFQR6YPOOFBU4T6IICVFFRNJUNVFCC4GYTGU"
     },
     "4": {
       "registered": "true",
-      "core": "CA5VQHGYDOWKQR445K2QHMCZDBIWAJ2WMI6RFMSGWKM2OTC2ZU4GZZBO",
-      "previous_wasm_hash": "0facf2eece758d0f1179d52eebe01b5002b0fca0f04657856b242f5dfbd5a3de"
+      "core": "CDTHQ2SJLZ55PWF2UGGAFFQR6YPOOFBU4T6IICVFFRNJUNVFCC4GYTGU"
     },
     "5": {
       "registered": "true",
-      "core": "CA5VQHGYDOWKQR445K2QHMCZDBIWAJ2WMI6RFMSGWKM2OTC2ZU4GZZBO",
-      "previous_wasm_hash": "a984b16df3da840d58d5c05684716fad7ed3a85ed7b166a1afe64778c4ed3626"
+      "core": "CDTHQ2SJLZ55PWF2UGGAFFQR6YPOOFBU4T6IICVFFRNJUNVFCC4GYTGU"
     },
     "6": {
       "registered": "true",
-      "core": "CA5VQHGYDOWKQR445K2QHMCZDBIWAJ2WMI6RFMSGWKM2OTC2ZU4GZZBO"
+      "core": "CDTHQ2SJLZ55PWF2UGGAFFQR6YPOOFBU4T6IICVFFRNJUNVFCC4GYTGU"
     },
     "7": {
       "registered": "true",
-      "core": "CA5VQHGYDOWKQR445K2QHMCZDBIWAJ2WMI6RFMSGWKM2OTC2ZU4GZZBO"
+      "core": "CDTHQ2SJLZ55PWF2UGGAFFQR6YPOOFBU4T6IICVFFRNJUNVFCC4GYTGU"
     },
     "8": {
       "registered": "true",
-      "core": "CA5VQHGYDOWKQR445K2QHMCZDBIWAJ2WMI6RFMSGWKM2OTC2ZU4GZZBO",
-      "previous_wasm_hash": "3829a1a4fc39f5de6a3fdfb1220f1140a6091e1ef0391ec9a19d40fbcb7f7654"
+      "core": "CDTHQ2SJLZ55PWF2UGGAFFQR6YPOOFBU4T6IICVFFRNJUNVFCC4GYTGU"
     },
     "9": {
       "registered": "true",
-      "core": "CA5VQHGYDOWKQR445K2QHMCZDBIWAJ2WMI6RFMSGWKM2OTC2ZU4GZZBO",
-      "previous_wasm_hash": "d65b4a30822acb87499e6f0f4e99b43bef6ec889281282f7ce147124d9330aad"
+      "core": "CDTHQ2SJLZ55PWF2UGGAFFQR6YPOOFBU4T6IICVFFRNJUNVFCC4GYTGU"
     },
     "10": {
       "registered": "true",
-      "core": "CA5VQHGYDOWKQR445K2QHMCZDBIWAJ2WMI6RFMSGWKM2OTC2ZU4GZZBO"
-    },
-    "11": {
-      "registered": "true",
-      "core": "CA5VQHGYDOWKQR445K2QHMCZDBIWAJ2WMI6RFMSGWKM2OTC2ZU4GZZBO",
-      "previous_wasm_hash": "0d26f765d151bbb8d280eda4d945337659c84a388b253c7a5f0a58b2f442bab2"
-    },
-    "12": {
-      "registered": "true",
-      "core": "CA5VQHGYDOWKQR445K2QHMCZDBIWAJ2WMI6RFMSGWKM2OTC2ZU4GZZBO",
-      "previous_wasm_hash": "1926d62df952b934c5ec9abc931586fec210df2d7753ae23b234dc79402adbcd"
+      "core": "CDTHQ2SJLZ55PWF2UGGAFFQR6YPOOFBU4T6IICVFFRNJUNVFCC4GYTGU"
     }
   }
 }

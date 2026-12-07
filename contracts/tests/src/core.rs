@@ -1,7 +1,8 @@
 use crate::harness::{auth, contract_error, errors, Scenario};
 use crate::level_00::CounterClient;
 use crate::level_01::{exploit, NoentryClient, SPEC as NOENTRY};
-use soroban_sdk::{IntoVal, Vec as SVec};
+use soroban_sdk::testutils::{storage::Persistent as _, Ledger};
+use soroban_sdk::{contracttype, IntoVal, Vec as SVec};
 
 #[test]
 fn access_is_on_chain_and_isolated_per_player() {
@@ -321,4 +322,122 @@ fn a_completed_level_accepts_a_new_solved_instance_and_refuses_an_unsolved_one()
 
     exploit(&c, &second, &c.player);
     assert_eq!(c.submit(&c.player, &second), Ok(()));
+}
+
+const MONTH: u32 = 518_400;
+
+fn solve_counter(c: &Scenario, player: &soroban_sdk::Address) {
+    let instance = c.create_instance(player, crate::level_00::SPEC.id);
+    CounterClient::new(&c.env, &instance)
+        .mock_auths(&[auth(
+            player,
+            &instance,
+            "increment",
+            (1u32,).into_val(&c.env),
+        )])
+        .increment(&1);
+    assert_eq!(c.submit(player, &instance), Ok(()));
+}
+
+fn at(c: &Scenario, sequence: u32) {
+    c.env.ledger().set_sequence_number(sequence);
+}
+
+/// The Core's own key, mirrored: the tests run the WASM, so its crate is not linked in. The
+/// variant name and payload are what the storage key is made of.
+#[contracttype]
+enum CoreKey {
+    Completed(soroban_sdk::Address, u32),
+}
+
+fn completion_ttl(c: &Scenario, player: &soroban_sdk::Address, level_id: u32) -> u32 {
+    c.env.as_contract(&c.core, || {
+        c.env
+            .storage()
+            .persistent()
+            .get_ttl(&CoreKey::Completed(player.clone(), level_id))
+    })
+}
+
+#[test]
+fn an_old_completion_is_renewed_when_the_player_keeps_playing() {
+    let c = Scenario::new();
+    at(&c, 1_000);
+    solve_counter(&c, &c.player);
+    assert_eq!(completion_ttl(&c, &c.player, 0), MONTH);
+
+    at(&c, 1_000 + MONTH / 2);
+    assert_eq!(
+        completion_ttl(&c, &c.player, 0),
+        MONTH / 2,
+        "reading must not renew, or the check below proves nothing"
+    );
+
+    let door = c.create_instance(&c.player, NOENTRY.id);
+    exploit(&c, &door, &c.player);
+    assert_eq!(c.submit(&c.player, &door), Ok(()));
+
+    assert_eq!(
+        completion_ttl(&c, &c.player, 0),
+        MONTH,
+        "a completion from half a month ago was not renewed by a later submission"
+    );
+    assert_eq!(completion_ttl(&c, &c.player, NOENTRY.id), MONTH);
+}
+
+#[test]
+fn without_any_activity_the_completion_keeps_ageing() {
+    let c = Scenario::new();
+    at(&c, 1_000);
+    solve_counter(&c, &c.player);
+
+    at(&c, 1_000 + MONTH - 10);
+    assert!(c.is_completed(&c.player, 0));
+    assert_eq!(completion_ttl(&c, &c.player, 0), 10);
+}
+
+#[test]
+fn renew_extends_progress_for_anyone_and_changes_no_state() {
+    let c = Scenario::new();
+    at(&c, 1_000);
+    solve_counter(&c, &c.player);
+
+    at(&c, 1_000 + MONTH / 2);
+    assert_eq!(completion_ttl(&c, &c.player, 0), MONTH / 2);
+
+    c.core_client().renew(&c.other);
+    assert_eq!(completion_ttl(&c, &c.player, 0), MONTH / 2);
+
+    c.core_client().renew(&c.player);
+    assert_eq!(completion_ttl(&c, &c.player, 0), MONTH);
+    assert!(
+        !c.is_completed(&c.other, crate::level_00::SPEC.id),
+        "renew must not create progress"
+    );
+}
+
+#[test]
+fn a_level_that_is_not_registered_cannot_be_created_or_submitted() {
+    let c = Scenario::with_levels(&[&crate::level_00::SPEC]);
+    let unregistered = 11u32;
+
+    assert_eq!(
+        c.core_client()
+            .mock_auths(&[auth(
+                &c.player,
+                &c.core,
+                "create_instance",
+                (&c.player.clone(), unregistered).into_val(&c.env),
+            )])
+            .try_create_instance(&c.player, &unregistered)
+            .unwrap_err()
+            .unwrap(),
+        contract_error(errors::LEVEL_NOT_FOUND),
+        "a level that was never registered must not be playable"
+    );
+    assert!(c
+        .core_client()
+        .try_can_access(&c.player, &unregistered)
+        .is_err());
+    assert!(!c.core_client().levels().contains(unregistered));
 }

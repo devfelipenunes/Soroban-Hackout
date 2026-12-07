@@ -10,6 +10,7 @@ import testsLevels from "../../../contracts/tests/src/levels.rs?raw";
 import workspaceToml from "../../../contracts/Cargo.toml?raw";
 import { TOTAL as DIFFICULTY_SCALE } from "../components/Difficulty.tsx";
 import {
+  FINAL_AVAILABLE,
   HOMEPAGE_IMAGE,
   LEVELS,
   levelImage,
@@ -805,7 +806,7 @@ describe("the book layer", () => {
   });
 });
 
-describe("the final sequence", () => {
+describe.skipIf(!FINAL_AVAILABLE)("the final sequence", () => {
   const scenes = [...FINAL_SCENES, ...FINAL_AFTER];
 
   it("writes every scene and line in every language", () => {
@@ -877,7 +878,7 @@ describe("the season art", () => {
     }
   });
 
-  it("has the deferred art the homepage teases", () => {
+  it.skipIf(!FINAL_AVAILABLE)("has the deferred art the homepage teases", () => {
     for (const file of ["11.webp", "12.webp"]) {
       expect(existsSync(resolve(seasonDir, file)), file).toBe(true);
     }
@@ -944,5 +945,80 @@ describe("the level loader", () => {
 
     expect(content.narrative).toBeNull();
     expect(content.missing.some((path) => path.includes("narrative/"))).toBe(true);
+  });
+});
+
+describe("Aren Voss's key fragments", () => {
+  const FRAGMENT_LINE = /^[ \t]*\/\/ ([A-HJ-NP-Z2-9]{10})[ \t]*$/gm;
+  const WITH_FRAGMENT = (id: number) => id >= 1 && id <= 10;
+
+  const sourceOf = (level: Entry): string => {
+    const path = Object.keys(instanceSources).find((candidate) =>
+      candidate.endsWith(`/${dirName(level)}/instance/src/lib.rs`),
+    );
+    return path === undefined ? "" : (instanceSources[path] ?? "");
+  };
+
+  const fragmentsOf = (source: string): string[] =>
+    [...source.matchAll(FRAGMENT_LINE)]
+      .map((match) => match[1])
+      .filter((value): value is string => value !== undefined);
+
+  it("leaves exactly one fragment in levels 1 to 10 and none elsewhere", () => {
+    for (const level of entries) {
+      expect(fragmentsOf(sourceOf(level)).length, `level ${level.id}`).toBe(
+        WITH_FRAGMENT(level.id) ? 1 : 0,
+      );
+    }
+  });
+
+  it("never repeats a fragment, nor copies it into another level's source", () => {
+    const owned = entries
+      .filter((level) => WITH_FRAGMENT(level.id))
+      .map((level) => ({ level, fragment: fragmentsOf(sourceOf(level))[0] }));
+
+    expect(new Set(owned.map((item) => item.fragment)).size).toBe(owned.length);
+
+    for (const { level, fragment } of owned) {
+      if (fragment === undefined) continue;
+      for (const other of entries) {
+        if (other.id === level.id) continue;
+        expect(sourceOf(other).includes(fragment), `fragment of ${level.id} in ${other.id}`).toBe(
+          false,
+        );
+      }
+    }
+  });
+
+  it("points at the fragments from the prologue briefing in every language", () => {
+    for (const language of LANGUAGES) {
+      expect(textOf(briefings, `./briefings/00.${language}.md`), language).toContain("Aren Voss");
+    }
+  });
+});
+
+describe.skipIf(FINAL_AVAILABLE)("the build before the last two cases are released", () => {
+  const HIDDEN = /(^|[/.-])(11|12)([/.-]|$)/;
+
+  it("registers nothing above level 10", () => {
+    expect(Math.max(...entries.map((level) => level.id))).toBeLessThanOrEqual(10);
+  });
+
+  it("carries no crate, source or test of the last two cases", () => {
+    for (const files of [instanceCrates, validatorCrates, levelTests, instanceSources]) {
+      expect(Object.keys(files).filter((path) => HIDDEN.test(path.split("/levels/").pop() ?? path))).toEqual([]);
+    }
+    expect(workspaceToml).not.toMatch(/levels\/1[12]-/);
+  });
+
+  it("carries no text, story or image of the last two cases", () => {
+    const published = [
+      ...Object.keys(briefings),
+      ...Object.keys(narratives),
+      ...Object.keys(caseFiles),
+      ...Object.keys(stories),
+      ...Object.keys(books),
+    ];
+    expect(published.filter((path) => /\/1[12][./]/.test(path))).toEqual([]);
   });
 });

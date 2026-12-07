@@ -331,11 +331,8 @@ export function resolveCalls(
   return wrapped;
 }
 
-// The short form of `protocol::key` (contracts/levels/11-rewrite/protocol.rs); the rest is in the contract.
-export const PROTOCOL_KEY_ALGORITHM = [
-  "protocol::key = share(0) ^ share(1) ^ share(2)",
-  "share(i)      = await window.contract.evidence_share({ index: i })",
-].join("\n");
+// Text of `window.protocolKey()`; released together with the last two cases.
+export const PROTOCOL_KEY_ALGORITHM = "";
 
 function signature(d: Descriptor): string {
   const args = d.entries.map((e) => `${e.name}: ${e.kind}`).join(", ");
@@ -370,7 +367,7 @@ function helpBlock(writes: (t: string) => void): (o: Options) => void {
       ...(o.protocolKey === true
         ? [
             "    window.protocolKey()",
-            "                       the algorithm behind protocol::key (this level only)",
+            "                       a short form of the unlock key (this level only)",
           ]
         : []),
       "    window.help()      this message",

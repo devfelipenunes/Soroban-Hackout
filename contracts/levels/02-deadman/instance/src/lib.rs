@@ -50,6 +50,7 @@ impl Deadman {
             .set(&DataKey::Balance(vault), &VAULT_BALANCE);
     }
 
+    // FJ583DU69Q
     pub fn initialize(env: Env, admin: Address) {
         admin.require_auth();
         env.storage().instance().set(&DataKey::Admin, &admin);

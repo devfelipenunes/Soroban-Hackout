@@ -45,6 +45,7 @@ impl Oracle {
         let _ = env;
     }
 
+    // S5XZHVNN4D
     pub fn predict(env: Env, player: Address, targets: Vec<u32>, choices: Vec<u32>) {
         player.require_auth();
 

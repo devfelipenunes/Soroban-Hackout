@@ -425,46 +425,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "breaker-level-11-decoder"
-version = "0.1.0"
-dependencies = [
- "soroban-sdk",
-]
-
-[[package]]
-name = "breaker-level-11-rewrite"
-version = "0.1.0"
-dependencies = [
- "soroban-sdk",
-]
-
-[[package]]
-name = "breaker-level-11-validator"
-version = "0.1.0"
-dependencies = [
- "soroban-sdk",
-]
-
-[[package]]
-name = "breaker-level-12-architect"
-version = "0.1.0"
-dependencies = [
- "soroban-sdk",
-]
-
-[[package]]
-name = "breaker-level-12-validator"
-version = "0.1.0"
-dependencies = [
- "soroban-sdk",
-]
-
-[[package]]
 name = "breaker-tests"
 version = "0.1.0"
 dependencies = [
  "breaker-level-04-forgotten",
- "breaker-level-11-rewrite",
  "soroban-sdk",
 ]
 

@@ -15,8 +15,7 @@ export type Compare =
   | "gt"
   | "gte"
   | "lt"
-  | "fails"
-  | "payloadOther";
+  | "fails";
 
 export type Check = {
   readonly id: string;
@@ -267,88 +266,6 @@ const DIAGNOSTICS: Readonly<Record<number, readonly Check[]>> = {
       },
     },
   ],
-  11: [
-    {
-      id: "manifest",
-      method: "manifest_verified",
-      compare: "true",
-      label: { "pt-BR": "O manifesto foi verificado", en: "The manifest was verified", es: "Se verificó el manifiesto" },
-    },
-    {
-      id: "context",
-      method: "context_verified",
-      compare: "true",
-      label: {
-        "pt-BR": "O contrato vinculou um manifesto ao contexto",
-        en: "The contract bound a manifest to the context",
-        es: "El contrato vinculó un manifiesto al contexto",
-      },
-    },
-    {
-      id: "accepted",
-      method: "verified_manifest",
-      compare: "defined",
-      label: {
-        "pt-BR": "O contrato aceitou um manifesto (variante da origem histórica)",
-        en: "The contract accepted a manifest (a case variant of the historical origin)",
-        es: "El contrato aceptó un manifiesto (con una variación de mayúsculas en el original histórico)",
-      },
-    },
-    {
-      id: "voss",
-      method: "voss_proof",
-      compare: "true",
-      label: { "pt-BR": "A prova de Voss foi aceita", en: "The Voss proof was accepted", es: "Se aceptó la prueba de Voss" },
-    },
-    {
-      id: "decoder",
-      method: "decoder_failed",
-      compare: "true",
-      label: { "pt-BR": "O Decoder falhou", en: "The Decoder failed", es: "El Decoder falló" },
-    },
-  ],
-  12: [
-    {
-      id: "evidence",
-      method: "evidence_verified",
-      compare: "true",
-      label: { "pt-BR": "A evidência foi verificada", en: "The evidence was verified", es: "Se verificó la evidencia" },
-    },
-    {
-      id: "rewritten",
-      method: "rewritten",
-      compare: "true",
-      label: { "pt-BR": "A carga útil foi reescrita", en: "The payload was rewritten", es: "Se reescribió la carga útil" },
-    },
-    {
-      id: "session",
-      method: "session",
-      args: (player: string) => ({ player }),
-      compare: "true",
-      label: { "pt-BR": "A sessão pertence ao jogador", en: "The session belongs to the player", es: "La sesión pertenece al jugador" },
-    },
-    {
-      id: "original",
-      method: "original",
-      compare: "eq",
-      want: { tag: "DiagnoseCore", values: [] },
-      label: {
-        "pt-BR": "A operação original era DiagnoseCore",
-        en: "The original operation was DiagnoseCore",
-        es: "La operación original era DiagnoseCore",
-      },
-    },
-    {
-      id: "executed",
-      method: "executed_payload",
-      compare: "payloadOther",
-      label: {
-        "pt-BR": "O payload executado é de outro dono — se já executou sem cumprir isso, crie outra instância",
-        en: "The executed payload belongs to another owner — if it already ran without this, create another instance",
-        es: "La carga útil ejecutada pertenece a otro titular — si ya se ejecutó sin esto, crea otra instancia",
-      },
-    },
-  ],
 };
 
 async function call(
@@ -408,16 +325,6 @@ function sameValue(left: unknown, right: unknown): boolean {
   return Object.is(a, b);
 }
 
-function isOtherPayload(value: unknown, player: string): boolean {
-  const normalized = normalizeUnion(value);
-  // `executed_payload()` is empty (undefined/null) until `execute` runs, and a failed read is a string.
-  if (normalized === null || typeof normalized !== "object") return false;
-  const shape = normalized as { tag?: unknown; values?: unknown };
-  if (shape.tag !== "OpenForensicSession") return false;
-  const who = Array.isArray(shape.values) ? shape.values[0] : undefined;
-  return typeof who === "string" && who !== player;
-}
-
 function unavailable(value: unknown): boolean {
   return typeof value === "string" && (value === "<unavailable>" || value.startsWith("error: "));
 }
@@ -428,7 +335,7 @@ function numeric(value: unknown): bigint | null {
   return null;
 }
 
-function compare(kind: Compare, current: unknown, expected: unknown, player: string): boolean {
+function compare(kind: Compare, current: unknown, expected: unknown): boolean {
   switch (kind) {
     case "true":
       return current === true;
@@ -457,8 +364,6 @@ function compare(kind: Compare, current: unknown, expected: unknown, player: str
     }
     case "fails":
       return typeof current === "string" && current.startsWith("error: ");
-    case "payloadOther":
-      return isOtherPayload(current, player);
   }
 }
 
@@ -487,7 +392,7 @@ export async function readDiagnostics(
         label: check.label,
         current,
         expected,
-        ok: compare(check.compare, current, expected, player),
+        ok: compare(check.compare, current, expected),
       };
     }),
   );

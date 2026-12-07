@@ -38,6 +38,7 @@ impl Noentry {
             .set(&DataKey::Open(SERVICE_DOOR), &false);
     }
 
+    // LDFXTGPREN
     pub fn open(env: Env, owner: Address, door_id: u32) {
         let stored: Address = env
             .storage()

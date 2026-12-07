@@ -7,6 +7,10 @@ use soroban_sdk::{
 
 const TTL_THRESHOLD: u32 = 17280;
 const TTL_EXTEND_TO: u32 = 518400;
+/// Progress is renewed as soon as about a day of its lifetime has been spent, so that any
+/// activity by the player pushes every completion back to the full 30 days. With
+/// `TTL_THRESHOLD` (one day left) a completion made on day 1 would only be renewed on day 29.
+const PROGRESS_THRESHOLD: u32 = TTL_EXTEND_TO - TTL_THRESHOLD;
 
 #[contracttype]
 #[derive(Clone)]
@@ -196,14 +200,16 @@ impl BreakerCore {
             TTL_THRESHOLD,
             TTL_EXTEND_TO,
         );
-        env.storage()
-            .persistent()
-            .set(&DataKey::OwnerOf(instance.clone()), &(player, level_id));
+        env.storage().persistent().set(
+            &DataKey::OwnerOf(instance.clone()),
+            &(player.clone(), level_id),
+        );
         env.storage().persistent().extend_ttl(
             &DataKey::OwnerOf(instance.clone()),
             TTL_THRESHOLD,
             TTL_EXTEND_TO,
         );
+        Self::renew_progress(&env, &player);
 
         instance
     }
@@ -231,10 +237,22 @@ impl BreakerCore {
             .persistent()
             .set(&DataKey::Completed(player.clone(), level_id), &true);
         env.storage().persistent().extend_ttl(
-            &DataKey::Completed(player, level_id),
-            TTL_THRESHOLD,
+            &DataKey::Completed(player.clone(), level_id),
+            PROGRESS_THRESHOLD,
             TTL_EXTEND_TO,
         );
+        env.storage().persistent().extend_ttl(
+            &DataKey::OwnerOf(instance),
+            PROGRESS_THRESHOLD,
+            TTL_EXTEND_TO,
+        );
+        Self::renew_progress(&env, &player);
+    }
+
+    /// Anyone can call this for any player: it only pushes expiry dates forward and writes no
+    /// game state, so it grants nothing and takes nothing away.
+    pub fn renew(env: Env, player: Address) {
+        Self::renew_progress(&env, &player);
     }
 
     pub fn levels(env: Env) -> Vec<u32> {
@@ -284,7 +302,32 @@ impl BreakerCore {
     fn touch(env: &Env) {
         env.storage()
             .instance()
-            .extend_ttl(TTL_THRESHOLD, TTL_EXTEND_TO);
+            .extend_ttl(PROGRESS_THRESHOLD, TTL_EXTEND_TO);
+    }
+
+    /// Renews the core itself and everything the player has earned: completions and the list of
+    /// instances per level. `extend_ttl` fails on a missing key, so each key is checked first.
+    fn renew_progress(env: &Env, player: &Address) {
+        Self::touch(env);
+
+        let levels: Vec<u32> = env
+            .storage()
+            .instance()
+            .get(&DataKey::Levels)
+            .unwrap_or(Vec::new(env));
+
+        for level_id in levels.iter() {
+            for key in [
+                DataKey::Completed(player.clone(), level_id),
+                DataKey::Instances(player.clone(), level_id),
+            ] {
+                if env.storage().persistent().has(&key) {
+                    env.storage()
+                        .persistent()
+                        .extend_ttl(&key, PROGRESS_THRESHOLD, TTL_EXTEND_TO);
+                }
+            }
+        }
     }
 
     fn admin(env: &Env) -> Address {

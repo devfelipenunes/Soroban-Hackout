@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { FINAL_AVAILABLE } from "../levels/index.ts";
 import { TEXTS as GAME_TEXTS } from "./texts.ts";
 import {
   DEFAULT_LANGUAGE,
@@ -159,7 +160,7 @@ describe("the dictionary and its callers", () => {
 });
 
 describe("the final sequence copy", () => {
-  it("counts the 12 cases before the last one, in every language", () => {
+  it.skipIf(!FINAL_AVAILABLE)("counts the 12 cases before the last one, in every language", () => {
     for (const language of LANGUAGES) {
       for (const key of ["home.final.teaserBody", "final.noWalletHint"]) {
         const text = GAME_TEXTS[language]?.[key] ?? "";

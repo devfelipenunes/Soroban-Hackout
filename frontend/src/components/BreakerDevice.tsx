@@ -564,44 +564,6 @@ const FIELD_CONTEXT: Readonly<Record<number, FieldContext>> = {
       es: "Documento de reescritura marcado como evidencia de contexto.",
     },
   },
-  11: {
-    district: {
-      "pt-BR": "Ateliê do Arquiteto",
-      en: "Architect's Atelier",
-      es: "Taller del Arquitecto",
-    },
-    dispatch: {
-      "pt-BR":
-        "O estado pode parecer completo e ainda assim esconder uma transição incompleta.",
-      en: "State may look complete while still hiding an incomplete transition.",
-      es: "El estado puede parecer completo y aun así ocultar una transición incompleta.",
-    },
-    scan: {
-      "pt-BR":
-        "Modelo de arquitetura visível; nenhuma sequência foi divulgada.",
-      en: "Architecture model visible; no sequence has been disclosed.",
-      es: "Modelo arquitectónico visible; no se reveló ninguna secuencia.",
-    },
-  },
-  12: {
-    district: {
-      "pt-BR": "Câmara Final",
-      en: "Final Chamber",
-      es: "Cámara Final",
-    },
-    dispatch: {
-      "pt-BR":
-        "O dossiê final pede uma leitura conjunta da temporada, sem oferecer um atalho.",
-      en: "The final dossier calls for a season-wide reading without offering a shortcut.",
-      es: "El expediente final requiere leer la temporada en conjunto, sin ofrecer atajos.",
-    },
-    scan: {
-      "pt-BR":
-        "Câmara final catalogada. O conteúdo permanece sob investigação.",
-      en: "Final chamber catalogued. Its contents remain under investigation.",
-      es: "Cámara final catalogada. El contenido sigue bajo investigación.",
-    },
-  },
 };
 
 type DeviceIconId = OsAppId | "copy" | "switch" | "disconnect";

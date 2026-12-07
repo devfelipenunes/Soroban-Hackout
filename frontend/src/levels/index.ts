@@ -130,6 +130,18 @@ export const LEVELS: readonly Level[] = manifest.levels.map((entry) => ({
   aux: "aux" in entry ? entry.aux : undefined,
 }));
 
+/** The id of the last case of the season; the final sequence belongs to it. */
+export const FINAL_LEVEL_ID = 12;
+
+/** False while the last two cases are not registered on-chain and not part of this build. */
+export const FINAL_AVAILABLE = LEVELS.some((level) => level.id === FINAL_LEVEL_ID);
+
+/**
+ * When the last two cases open, shown only as text. It is cosmetic: what keeps the cases
+ * closed is that they are not registered in the Core, not this date. `null` = not announced.
+ */
+export const UNLOCK_AT: string | null = null;
+
 async function read(
   files: Record<string, Loader>,
   path: string,

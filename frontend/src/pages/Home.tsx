@@ -10,15 +10,18 @@ import { useLanguage } from "../i18n/language.tsx";
 import { useProgress } from "../game/progress.tsx";
 import { lockedLevelIds, useSeasonProgress } from "../game/season.ts";
 import {
+  FINAL_AVAILABLE,
+  FINAL_LEVEL_ID,
   HOMEPAGE_IMAGE,
   HOMEPAGE_MOBILE_IMAGE,
   LEVELS,
+  UNLOCK_AT,
   levelImage,
 } from "../levels/index.ts";
 
 const SECTORS = ["upper", "central", "lower", "spire"] as const;
 
-const MOSAIC_LEVELS = LEVELS.slice(0, -1);
+const MOSAIC_LEVELS = LEVELS.filter((level) => level.id !== FINAL_LEVEL_ID);
 
 export function Home(): ReactElement {
   const { t } = useLanguage();
@@ -39,8 +42,9 @@ export function Home(): ReactElement {
       season.accessible,
     ),
   );
-  const allSolved = confirmedSolvedIds.size === LEVELS.length;
-  const readyForArchitect = confirmedSolvedIds.has(11) && !confirmedSolvedIds.has(12);
+  const allSolved = FINAL_AVAILABLE && confirmedSolvedIds.size === LEVELS.length;
+  const readyForArchitect =
+    FINAL_AVAILABLE && confirmedSolvedIds.has(11) && !confirmedSolvedIds.has(12);
   const [sector, setSector] = useState<string | null>(null);
   const [pinned, setPinned] = useState(false);
   const cityTimer = useRef<number | null>(null);
@@ -235,7 +239,7 @@ export function Home(): ReactElement {
           <article className="next-card next-card--final">
             <ResponsiveImage
               className="next-card__art"
-              src={levelImage(12)}
+              src={FINAL_AVAILABLE ? levelImage(FINAL_LEVEL_ID) : HOMEPAGE_IMAGE}
               alt=""
               sizes="100vw"
               avif={false}
@@ -258,6 +262,14 @@ export function Home(): ReactElement {
                   <p>{t("home.final.teaserBody")}</p>
                 </>
               )}
+              {!FINAL_AVAILABLE && (
+                <span className="next-card__locked">
+                  {UNLOCK_AT === null
+                    ? t("home.final.soon")
+                    : t("home.final.until", { date: UNLOCK_AT })}
+                </span>
+              )}
+              {FINAL_AVAILABLE && (
               <span className="next-card__locked">
                 {allSolved
                   ? t("home.final.ready")
@@ -265,6 +277,8 @@ export function Home(): ReactElement {
                     ? t("home.final.caseReady")
                     : t("home.final.locked")}
               </span>
+              )}
+              {FINAL_AVAILABLE && (
               <div className="next-card__actions">
                 <Link
                   className="button"
@@ -276,6 +290,7 @@ export function Home(): ReactElement {
                 </Link>
                 <SeasonClaim completed={allSolved} />
               </div>
+              )}
             </div>
           </article>
         </section>
