@@ -53,7 +53,7 @@ export default defineConfig({
             urlPattern: ({ url }) => url.pathname.startsWith("/images/"),
             handler: "StaleWhileRevalidate",
             options: {
-              cacheName: "breaker-images-v2",
+              cacheName: "breaker-images-v3",
               expiration: {
                 maxEntries: 200,
                 maxAgeSeconds: ONE_MONTH,
