@@ -59,6 +59,7 @@ impl Forgotten {
             .set(&DataKey::Renewed(FORGOTTEN_FLOOR), &false);
     }
 
+    // R595RMZZNV
     pub fn floors(env: Env) -> Vec<u32> {
         env.storage().instance().get(&DataKey::Floors).unwrap()
     }

@@ -3,9 +3,10 @@
 **Breaker** is a capture-the-flag game for **Stellar/Soroban**. Each level is a deliberately
 vulnerable contract that the player has to exploit to move forward.
 
-> **Status:** 13 levels are live on testnet in the playable era `CA5VQHGY…`, with on-chain
-> progression from 0 to 12. The sandbox era `CBKNSXN4…` carries the same cases without
-> prerequisites, for development and demos. Both are testnet.
+> **Status:** levels 0–10 are live on testnet in the playable era `CDTHQ2SJ…`, with on-chain
+> progression. The last two cases are not registered in the core yet, so they cannot be played.
+> The sandbox era `CD3LCKOL…` carries the same cases without prerequisites, for development and
+> demos. Both are testnet.
 
 ## What it is
 
@@ -44,7 +45,7 @@ All requirements are user-local; no `sudo`.
 |---|---|
 | Node 22 LTS | 22.23.2 |
 | Rust + `wasm32v1-none` target | 1.98.1 |
-| `stellar-cli` | 28.1.0, pinned (the Decoder hash pinned in level 11 depends on the toolchain) |
+| `stellar-cli` | 28.1.0, pinned (the pinned WASM hashes depend on the toolchain) |
 | Funded testnet account | use a `stellar keys` identity |
 
 ## Running
@@ -101,8 +102,10 @@ changing art and commit the generated variants.
 
 ## Status
 
-- All 13 levels (ids 0–12) are implemented and covered by the two-test rule.
-- Contracts 11 (`Rewrite`) and 12 (`The Architect`) are implemented and present in the
-  deployment records.
+- Levels 0–10 are implemented, deployed and covered by the two-test rule. The last two cases
+  (ids 11 and 12) are not part of this tree and are not registered in the core; the core accepts
+  new levels later (`register_level` is admin-only and has no id limit).
+- The season NFT is not deployed yet: its constructor is immutable and takes the case list, so it
+  is deployed once every level is registered (`./scripts/deploy.sh --skip-season` leaves it out).
 - The browser campaign has not been played end to end yet.
-- On-chain progress has a 30-day persistent TTL and no renewal path yet; a new era will fix it.
+- On-chain progress has a 30-day persistent TTL. Every `create_instance` and `submit_instance` renews all of the player's completions and the core itself; anyone can also call `renew(player)`.

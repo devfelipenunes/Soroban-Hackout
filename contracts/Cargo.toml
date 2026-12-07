@@ -27,11 +27,6 @@ members = [
     "levels/09-oracle/validator",
     "levels/10-steal/instance",
     "levels/10-steal/validator",
-    "levels/11-rewrite/instance",
-    "levels/11-rewrite/validator",
-    "levels/11-rewrite/aux",
-    "levels/12-architect/instance",
-    "levels/12-architect/validator",
     "tests",
     "tests/fixture-overflow",
 ]

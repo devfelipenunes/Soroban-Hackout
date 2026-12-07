@@ -45,6 +45,7 @@ impl Sector {
 
     /// Appends one record per weight. Each weight is checked on its own, against the ceiling.
     /// Records are never removed.
+    // 5YEAX6GZTX
     pub fn add_records(env: Env, weights: Vec<u32>) {
         let mut all = Self::load(&env);
 

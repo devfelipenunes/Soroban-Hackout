@@ -47,6 +47,7 @@ impl Custodian {
             .set(&DataKey::Parent(OPERATOR_IDENTITY), &NO_PARENT);
     }
 
+    // SFL6YKZSMD
     pub fn operator_identity(_env: Env) -> u32 {
         OPERATOR_IDENTITY
     }

@@ -34,6 +34,7 @@ impl Warehouse {
         );
     }
 
+    // XGZGYSCLFC
     pub fn transfer_item(env: Env, owner: Address, recipient: Address, item_id: u32) {
         recipient.require_auth();
 

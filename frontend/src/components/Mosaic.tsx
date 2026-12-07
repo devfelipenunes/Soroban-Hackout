@@ -36,8 +36,6 @@ const cardArtPositions: Readonly<Record<number, string>> = {
   8: "25% center",
   9: "center",
   10: "100% center",
-  11: "right center",
-  12: "center",
 };
 
 export function Mosaic({

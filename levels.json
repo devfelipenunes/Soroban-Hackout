@@ -198,43 +198,6 @@
         "en": "A legitimate authorization. Something in it doesn't mean what it should.",
         "es": "Una autorización legítima. Algo en ella no significa lo que debería."
       }
-    },
-    {
-      "id": 11,
-      "prerequisites": [10],
-      "slug": "rewrite",
-      "difficulty": 5,
-      "aux": "decoder",
-      "author": "zolvency",
-      "revealCode": true,
-      "name": {
-        "pt-BR": "Rewrite",
-        "en": "Rewrite",
-        "es": "Reescritura"
-      },
-      "summary": {
-        "pt-BR": "Um manifesto assinado por Voss sobrevive ao autor. O rodapé é familiar; o contexto, não.",
-        "en": "A manifest signed by Voss outlives its author. The footer is familiar; the context is not.",
-        "es": "Un manifiesto firmado por Voss sobrevive a su autor. El pie es familiar; el contexto no."
-      }
-    },
-    {
-      "id": 12,
-      "prerequisites": [11],
-      "slug": "architect",
-      "difficulty": 5,
-      "author": "zolvency",
-      "revealCode": true,
-      "name": {
-        "pt-BR": "O Arquiteto",
-        "en": "The Architect",
-        "es": "El Arquitecto"
-      },
-      "summary": {
-        "pt-BR": "A fila ainda espera. A intenção aprovada e o payload executado já não são a mesma coisa.",
-        "en": "The queue is still waiting. The approved intent and the executed payload are no longer the same.",
-        "es": "La cola sigue esperando. La intención aprobada y el payload ejecutado ya no son lo mismo."
-      }
     }
   ]
 }

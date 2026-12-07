@@ -11,7 +11,7 @@ import {
   type FinalScene,
   type FinalText,
 } from "../levels/epilogue.ts";
-import { LEVELS, levelImage } from "../levels/index.ts";
+import { FINAL_AVAILABLE, LEVELS, levelImage } from "../levels/index.ts";
 import { ResponsiveImage } from "../components/ResponsiveImage.tsx";
 import { useWallet } from "../wallet/context.tsx";
 
@@ -41,7 +41,7 @@ export function Final(): ReactElement {
   const reason = progress.reason;
   const status: Status =
     progress.status === "ready"
-      ? solved === LEVELS.length
+      ? FINAL_AVAILABLE && solved === LEVELS.length
         ? "ready"
         : "locked"
       : progress.status;

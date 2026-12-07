@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { FINAL_AFTER, FINAL_SCENES } from "./epilogue.ts";
+import { FINAL_AVAILABLE } from "./index.ts";
 import { openingPages, continuationPages, paginateBookPages, type BookChapter } from "./book.ts";
 
 const text = (value: string) => ({ "pt-BR": value, en: value, es: value });
@@ -41,7 +42,7 @@ describe("book pagination", () => {
   });
 });
 
-describe("the canonical linear ending", () => {
+describe.skipIf(!FINAL_AVAILABLE)("the canonical linear ending", () => {
   it("begins after the Architect's forensic session", () => {
     expect(FINAL_SCENES[0]?.id).toBe("architect-result");
     expect(FINAL_SCENES[0]?.code).toContain("THE ARCHITECT");

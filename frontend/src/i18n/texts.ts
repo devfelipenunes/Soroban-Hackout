@@ -55,25 +55,27 @@ const BASE_TEXTS: Texts = {
     "home.caseLocked": "Bloqueado",
     "home.peek.locked": "Bloqueado",
     "home.final.eyebrow": "Final",
-    "home.final.title": "O Arquiteto",
-    "home.final.quote": "Eu não quebrei Meridian. Eu a encontrei quebrada.",
+    "home.final.title": "Níveis 11 e 12",
+    "home.final.quote": "Bloqueados.",
     "home.final.body":
-      "O Arquiteto não criou as falhas. Encontrou a cidade já quebrada e transformou o caminho em um filtro.",
-    "home.final.teaser": "Uma arquitetura fora do mapa. Encontre-a.",
+      "Os dois últimos casos ainda estão bloqueados.",
+    "home.final.teaser": "Os dois últimos casos ainda estão bloqueados.",
     "home.final.teaserBody":
-      "A sequência final abre depois que os 12 casos estiverem resolvidos.",
-    "home.final.ready": "Sequência pronta.",
-    "home.final.locked": "O desfecho é narrado na sequência final.",
-    "home.final.open": "Ler a sequência final",
+      "Eles abrem em uma data de liberação, sem perder o seu progresso.",
+    "home.final.ready": "Bloqueado.",
+    "home.final.locked": "Bloqueado.",
+    "home.final.open": "Em breve",
+    "home.final.until": "Liberação em {date}.",
+    "home.final.soon": "Liberado em breve.",
 
     "final.eyebrow": "Sequência final",
-    "final.title": "O Arquiteto",
+    "final.title": "Sequência final",
     "final.subtitle":
-      "A sequência final da Primeira Camada. Os casos “Reescrita” e “O Arquiteto” também são jogáveis nesta era.",
+      "A sequência final será liberada junto com os dois últimos casos.",
     "final.checking": "Lendo o seu progresso na cadeia…",
     "final.noWallet": "Entre com sua passkey para ler a sequência final.",
     "final.noWalletHint":
-      "A sequência é liberada quando os 12 casos estão resolvidos.",
+      "A sequência final será liberada junto com os dois últimos casos.",
     "final.howToPlay": "Como jogar",
     "final.locked": "Sequência bloqueada.",
     "final.progress": "{solved} de {total} casos resolvidos.",
@@ -84,7 +86,7 @@ const BASE_TEXTS: Texts = {
     "final.restart": "Ler de novo",
     "final.home": "Voltar a Meridian",
     "final.readNote":
-      "Os casos “Reescrita” e “O Arquiteto” são jogáveis. A sequência final só reúne as consequências que você já provou na cadeia.",
+      "A sequência final será liberada junto com os dois últimos casos.",
 
 
     "language.label": "Mudar idioma",
@@ -234,8 +236,8 @@ const BASE_TEXTS: Texts = {
     "home.progressChecking": "Verificando o progresso na rede…",
     "home.progressError": "Não foi possível ler o progresso na cadeia.",
     "home.retry": "Tentar de novo",
-    "home.final.caseReady": "O caso 12 está aberto.",
-    "home.final.openCase": "Abrir o caso 12",
+    "home.final.caseReady": "Bloqueado.",
+    "home.final.openCase": "Em breve",
     "network.testnet": "TESTNET",
     "network.sandbox": "SANDBOX",
     "casefile.hintStuck": "aberta pelo gatilho de travamento",
@@ -266,7 +268,7 @@ const BASE_TEXTS: Texts = {
     "level.operation.discovery":
       "Inspecione a interface real com `window.help()`, formule uma hipótese e só então execute. A prova é verificada na rede quando você submete a solução.",
     "level.operation.protocolKey":
-      "Neste caso, `window.protocolKey()` (com parênteses) mostra, em resumo, como `protocol::key` é montada; o resto está no contrato.",
+      "Disponível apenas nos últimos casos.",
     "level.operation.discovery.mobile":
       "No app Operações, consulte Métodos e insira uma chamada em uma célula. Execute a célula e submeta para verificar a solução na rede.",
 
@@ -732,24 +734,26 @@ const BASE_TEXTS: Texts = {
     "home.caseLocked": "Locked",
     "home.peek.locked": "Locked",
     "home.final.eyebrow": "Final",
-    "home.final.title": "The Architect",
-    "home.final.quote": "I didn't break Meridian. I found it broken.",
+    "home.final.title": "Levels 11 and 12",
+    "home.final.quote": "Locked.",
     "home.final.body":
-      "The Architect did not create the flaws. He found the city already broken and turned the path into a filter.",
-    "home.final.teaser": "An architecture off the map. Find it.",
+      "The last two cases are still locked.",
+    "home.final.teaser": "The last two cases are still locked.",
     "home.final.teaserBody":
-      "The final sequence opens after all 12 cases are solved.",
-    "home.final.ready": "Sequence ready.",
-    "home.final.locked": "The ending is told in the final sequence.",
-    "home.final.open": "Read the final sequence",
+      "They open on a release date, and your progress is kept.",
+    "home.final.ready": "Locked.",
+    "home.final.locked": "Locked.",
+    "home.final.open": "Coming soon",
+    "home.final.until": "Opens on {date}.",
+    "home.final.soon": "Releasing soon.",
 
     "final.eyebrow": "Final sequence",
-    "final.title": "The Architect",
+    "final.title": "Final sequence",
     "final.subtitle":
-      "The last sequence of The First Layer. The story is read; Rewrite and The Architect are also playable in this era.",
+      "The final sequence is released together with the last two cases.",
     "final.checking": "Reading your progress from the chain…",
     "final.noWallet": "Sign in with your passkey to read the final sequence.",
-    "final.noWalletHint": "The sequence unlocks when all 12 cases are solved.",
+    "final.noWalletHint": "The final sequence is released together with the last two cases.",
     "final.howToPlay": "How to play",
     "final.locked": "Sequence locked.",
     "final.progress": "{solved} of {total} cases solved.",
@@ -760,7 +764,7 @@ const BASE_TEXTS: Texts = {
     "final.restart": "Read again",
     "final.home": "Return to Meridian",
     "final.readNote":
-      "Rewrite and The Architect are playable cases. The final sequence only gathers the consequences you have already proven on-chain.",
+      "The final sequence is released together with the last two cases.",
 
 
     "language.label": "Switch language",
@@ -908,8 +912,8 @@ const BASE_TEXTS: Texts = {
     "home.progressChecking": "Checking on-chain progress…",
     "home.progressError": "Could not read the on-chain progress.",
     "home.retry": "Try again",
-    "home.final.caseReady": "Case 12 is open.",
-    "home.final.openCase": "Open case 12",
+    "home.final.caseReady": "Locked.",
+    "home.final.openCase": "Coming soon",
     "network.testnet": "TESTNET",
     "network.sandbox": "SANDBOX",
     "casefile.hintStuck": "unlocked by the stuck trigger",
@@ -941,7 +945,7 @@ const BASE_TEXTS: Texts = {
     "level.operation.discovery":
       "Inspect the live interface with `window.help()`, form a hypothesis, and only then execute. The proof is checked on-chain when you submit.",
     "level.operation.protocolKey":
-      "In this case, `window.protocolKey()` (with parentheses) prints a short form of how `protocol::key` is built; the rest is in the contract.",
+      "Available only in the last cases.",
     "level.operation.discovery.mobile":
       "In Operations, open Methods and insert a call into a cell. Run the cell, then submit to verify the solution on-chain.",
 
@@ -1379,35 +1383,37 @@ const BASE_TEXTS: Texts = {
     "home.prologue": "Prólogo",
     "home.boss": "Jefe",
     "home.final.eyebrow": "Final",
-    "home.final.title": "El Arquitecto",
-    "home.final.quote": "No quebré Meridian. La encontré quebrada.",
+    "home.final.title": "Niveles 11 y 12",
+    "home.final.quote": "Bloqueados.",
     "home.final.body":
-      "El Arquitecto no creó las vulnerabilidades. Encontró la ciudad ya quebrada y convirtió el camino en un filtro.",
-    "home.final.teaser": "Una arquitectura fuera del mapa. Encuéntrala.",
+      "Los dos últimos casos siguen bloqueados.",
+    "home.final.teaser": "Los dos últimos casos siguen bloqueados.",
     "home.final.teaserBody":
-      "La secuencia final se desbloquea al resolver los 12 casos.",
-    "home.final.ready": "Secuencia lista.",
-    "home.final.locked": "El desenlace se cuenta en la secuencia final.",
-    "home.final.open": "Leer la secuencia final",
+      "Se abren en una fecha de liberación y tu progreso se conserva.",
+    "home.final.ready": "Bloqueado.",
+    "home.final.locked": "Bloqueado.",
+    "home.final.open": "Próximamente",
+    "home.final.until": "Se abre el {date}.",
+    "home.final.soon": "Se libera próximamente.",
     "final.eyebrow": "Secuencia final",
-    "final.title": "El Arquitecto",
+    "final.title": "Secuencia final",
     "final.subtitle":
-      "La secuencia final de la Primera Capa. Los casos «Reescritura» y «El Arquitecto» también se pueden jugar en esta era.",
+      "La secuencia final se libera junto con los dos últimos casos.",
     "final.checking": "Consultando tu progreso en la cadena…",
     "final.noWallet": "Entra con tu passkey para leer la secuencia final.",
     "final.noWalletHint":
-      "La secuencia se desbloquea al resolver los 12 casos.",
+      "La secuencia final se libera junto con los dos últimos casos.",
     "final.howToPlay": "Cómo jugar",
     "final.locked": "Secuencia bloqueada.",
     "final.progress": "{solved} de {total} casos resueltos.",
     "final.openCase": "Volver al caso pendiente",
     "final.error": "No se pudo leer el progreso: {reason}",
     "final.continue": "Continuar",
-    "final.choiceNow": "Enfréntate al Arquitecto",
+    "final.choiceNow": "Continuar",
     "final.restart": "Leer de nuevo",
     "final.home": "Regresar a Meridian",
     "final.readNote":
-      "Los casos «Reescritura» y «El Arquitecto» son jugables. La secuencia final reúne las consecuencias que ya demostraste en la cadena.",
+      "La secuencia final se libera junto con los dos últimos casos.",
     "language.label": "Cambiar idioma",
     "wallet.title": "Passkey",
     "wallet.passkey.create": "Crear passkey",
@@ -1739,8 +1745,8 @@ const ES_CAMPAIGN: Dictionary = {
   "home.progressChecking": "Comprobando el progreso en la cadena…",
   "home.progressError": "No se pudo leer el progreso en la cadena.",
   "home.retry": "Intentar otra vez",
-  "home.final.caseReady": "El caso 12 está abierto.",
-  "home.final.openCase": "Abrir caso 12",
+  "home.final.caseReady": "Bloqueado.",
+  "home.final.openCase": "Próximamente",
   "network.testnet": "TESTNET",
   "network.sandbox": "SANDBOX",
   "casefile.hintStuck":
@@ -1753,7 +1759,7 @@ const ES_CAMPAIGN: Dictionary = {
   "level.operation.discovery":
     "Inspecciona la interfaz real con `window.help()`, plantea una hipótesis y luego ejecútala. Al enviar la solución, el núcleo la verifica en la cadena.",
   "level.operation.protocolKey":
-    "En este caso, `window.protocolKey()` (con paréntesis) muestra, en resumen, cómo se arma `protocol::key`; el resto está en el contrato.",
+    "Disponible solo en los últimos casos.",
   "level.operation.discovery.mobile":
     "En Operaciones, abre Métodos e inserta una llamada en una celda. Ejecútala y luego envía para verificar la solución en la cadena.",
   "device.notifications": "Notificaciones",

@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
+import { FINAL_AVAILABLE } from "../levels/index.ts";
+
 import {
   GLOBAL_NAMES,
   mountGlobals,
@@ -50,7 +52,7 @@ describe("mountWithoutInstance", () => {
   });
 });
 
-describe("window.protocolKey", () => {
+describe.skipIf(!FINAL_AVAILABLE)("window.protocolKey", () => {
   const base = { player: "GPLAYER", instance: "CINSTANCE", contract: {}, spec: SPEC };
 
   it("exists only on the levels that ask for it, and prints and returns the algorithm", () => {

@@ -12,8 +12,6 @@ pub const ALL: &[&LevelSpec] = &[
     &crate::level_08::SPEC,
     &crate::level_09::SPEC,
     &crate::level_10::SPEC,
-    &crate::level_11::SPEC,
-    &crate::level_12::SPEC,
 ];
 
 fn owned(items: &[&str]) -> Vec<String> {
@@ -49,7 +47,6 @@ fn no_level_imports_an_upgrade_host_function() {
         names.push(spec.validator_wasm());
     }
     names.push(String::from("breaker_level_06_decoder"));
-    names.push(String::from("breaker_level_11_decoder"));
 
     let forbidden = ["update_current_contract", "executable_refs", "ExternalRef"];
     for name in names {

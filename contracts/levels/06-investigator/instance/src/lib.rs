@@ -28,6 +28,7 @@ impl Investigator {
         env.storage().instance().set(&DataKey::Rejected, &false);
     }
 
+    // SNZKWXBEEE
     pub fn recover(env: Env, decoder: Address, fragment: Bytes) -> bool {
         let args = Vec::from_array(&env, [fragment.to_val()]);
         let result =
