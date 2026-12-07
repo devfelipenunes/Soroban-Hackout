@@ -53,13 +53,14 @@ const BASE_TEXTS: Texts = {
     "home.prologue": "Prólogo",
     "home.boss": "Chefe",
     "home.caseLocked": "Bloqueado",
+    "home.placeholder.name": "Não liberado",
     "home.peek.locked": "Bloqueado",
     "home.final.eyebrow": "Final",
-    "home.final.title": "Níveis 11 e 12",
+    "home.final.title": "Capítulo final",
     "home.final.quote": "Bloqueados.",
     "home.final.body":
-      "Os dois últimos casos ainda estão bloqueados.",
-    "home.final.teaser": "Os dois últimos casos ainda estão bloqueados.",
+      "O capítulo final ainda está bloqueado.",
+    "home.final.teaser": "O capítulo final ainda está bloqueado.",
     "home.final.teaserBody":
       "Eles abrem em uma data de liberação, sem perder o seu progresso.",
     "home.final.ready": "Bloqueado.",
@@ -732,13 +733,14 @@ const BASE_TEXTS: Texts = {
     "home.prologue": "Prologue",
     "home.boss": "Boss",
     "home.caseLocked": "Locked",
+    "home.placeholder.name": "Not released",
     "home.peek.locked": "Locked",
     "home.final.eyebrow": "Final",
-    "home.final.title": "Levels 11 and 12",
+    "home.final.title": "Final chapter",
     "home.final.quote": "Locked.",
     "home.final.body":
-      "The last two cases are still locked.",
-    "home.final.teaser": "The last two cases are still locked.",
+      "The final chapter is still locked.",
+    "home.final.teaser": "The final chapter is still locked.",
     "home.final.teaserBody":
       "They open on a release date, and your progress is kept.",
     "home.final.ready": "Locked.",
@@ -1383,11 +1385,11 @@ const BASE_TEXTS: Texts = {
     "home.prologue": "Prólogo",
     "home.boss": "Jefe",
     "home.final.eyebrow": "Final",
-    "home.final.title": "Niveles 11 y 12",
+    "home.final.title": "Capítulo final",
     "home.final.quote": "Bloqueados.",
     "home.final.body":
-      "Los dos últimos casos siguen bloqueados.",
-    "home.final.teaser": "Los dos últimos casos siguen bloqueados.",
+      "El capítulo final sigue bloqueado.",
+    "home.final.teaser": "El capítulo final sigue bloqueado.",
     "home.final.teaserBody":
       "Se abren en una fecha de liberación y tu progreso se conserva.",
     "home.final.ready": "Bloqueado.",
@@ -1657,6 +1659,7 @@ const ES_CAMPAIGN: Dictionary = {
   "home.sector.meridian.life":
     "Arriba están las torres administrativas y la Autoridad de Meridian. En el centro, el comercio y la vida pública. Abajo, las fábricas, los almacenes y el mantenimiento que sostiene la ciudad. Para quienes viven aquí, los contratos no parecen programas: son parte del orden natural de la ciudad.",
   "home.caseLocked": "Bloqueado",
+  "home.placeholder.name": "No liberado",
   "home.peek.locked": "Bloqueado",
   "device.wallet.connected": "Conectado",
   "device.wallet.totalBalance": "Saldo disponible",

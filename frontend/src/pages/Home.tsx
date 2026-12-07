@@ -22,6 +22,11 @@ const SECTORS = ["upper", "central", "lower", "spire"] as const;
 
 const MOSAIC_LEVELS = LEVELS.filter((level) => level.id !== FINAL_LEVEL_ID);
 
+// Level 11 is not registered yet: a locked card in the mosaic. The final chapter has its own card below.
+const PLACEHOLDER_IDS = [11].filter(
+  (id) => !LEVELS.some((level) => level.id === id),
+);
+
 export function Home(): ReactElement {
   const { t } = useLanguage();
   const { solvedIds: sessionSolved } = useProgress();
@@ -211,11 +216,6 @@ export function Home(): ReactElement {
               {t("home.progressCached", { solved: season.solved, total: LEVELS.length })}
             </p>
           )}
-          {season.status === "ready" && season.solved > 0 && (
-            <p className="season-progress" aria-live="polite">
-              {t("home.progress", { solved: season.solved, total: LEVELS.length })}
-            </p>
-          )}
           {season.status === "error" && (
             <p className="season-progress">
               {t("home.progressError")}{" "}
@@ -228,6 +228,8 @@ export function Home(): ReactElement {
             levels={MOSAIC_LEVELS}
             solvedIds={solvedIds}
             lockedIds={lockedIds}
+            placeholderIds={PLACEHOLDER_IDS}
+            unlockAt={UNLOCK_AT}
           />
         </section>
 
@@ -236,7 +238,7 @@ export function Home(): ReactElement {
           <article className="next-card next-card--final">
             <ResponsiveImage
               className="next-card__art"
-              src={FINAL_AVAILABLE ? levelImage(FINAL_LEVEL_ID) : HOMEPAGE_IMAGE}
+              src={levelImage(FINAL_LEVEL_ID)}
               alt=""
               sizes="100vw"
               avif={false}

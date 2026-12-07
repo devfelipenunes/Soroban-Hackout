@@ -4,7 +4,6 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useWallet } from "../wallet/context.tsx";
 import { useLanguage } from "../i18n/language.tsx";
 import { languageCode, nextLanguage } from "../i18n/translate.ts";
-import { DEPLOYMENT_PROFILE } from "../chain/network.ts";
 import { Gate, walletLabel, walletTone } from "./Gate.tsx";
 import { ResponsiveImage } from "./ResponsiveImage.tsx";
 import { loadChunk } from "./Boundary.tsx";
@@ -128,22 +127,6 @@ export function Header(): ReactElement {
           </Link>
 
           <div className="actions">
-            <span
-              className="environment-badge"
-              role="img"
-              aria-label={
-                DEPLOYMENT_PROFILE === "sandbox"
-                  ? t("network.sandbox")
-                  : t("network.testnet")
-              }
-              title={
-                DEPLOYMENT_PROFILE === "sandbox"
-                  ? t("network.sandbox")
-                  : t("network.testnet")
-              }
-            >
-              {DEPLOYMENT_PROFILE === "sandbox" ? "S" : "T"}
-            </span>
             <button
               type="button"
               className="icon-button"
