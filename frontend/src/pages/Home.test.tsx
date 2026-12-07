@@ -59,7 +59,7 @@ describe("home season progress", () => {
 
     const markup = home();
 
-    expect(markup).toContain(`3/${LEVELS.length} verificados na rede`);
+    expect(markup).not.toContain("verificados na rede");
     expect(markup).not.toContain("no último acesso");
   });
 

@@ -576,6 +576,38 @@
         }
       ]
     },
+    "/images/levels/12.webp": {
+      "width": 2048,
+      "height": 768,
+      "webp": [
+        {
+          "url": "/images/levels/12-768.webp",
+          "width": 768
+        },
+        {
+          "url": "/images/levels/12-1200.webp",
+          "width": 1200
+        },
+        {
+          "url": "/images/levels/12.webp",
+          "width": 2048
+        }
+      ],
+      "avif": [
+        {
+          "url": "/images/levels/12-768.avif",
+          "width": 768
+        },
+        {
+          "url": "/images/levels/12-1200.avif",
+          "width": 1200
+        },
+        {
+          "url": "/images/levels/12-2048.avif",
+          "width": 2048
+        }
+      ]
+    },
     "/images/levels/homepage-mobile.png": {
       "width": 1024,
       "height": 1536,

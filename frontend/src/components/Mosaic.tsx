@@ -12,6 +12,7 @@ import { Link } from "react-router-dom";
 
 import { useLanguage } from "../i18n/language.tsx";
 import {
+  HOMEPAGE_IMAGE,
   choose,
   levelCode,
   levelImage,
@@ -43,12 +44,16 @@ export function Mosaic({
   solvedIds,
   lockedIds = new Set<number>(),
   comingSoonIds = new Set<number>(),
+  placeholderIds = [],
+  unlockAt = null,
   trailer,
 }: {
   levels: readonly Level[];
   solvedIds: ReadonlySet<number>;
   lockedIds?: ReadonlySet<number>;
   comingSoonIds?: ReadonlySet<number>;
+  placeholderIds?: readonly number[];
+  unlockAt?: string | null;
   trailer?: ReactElement;
 }): ReactElement {
   const { t, language } = useLanguage();
@@ -240,6 +245,39 @@ export function Mosaic({
             </Link>
           );
         })}
+        {placeholderIds.map((id, index) => (
+          <div
+            key={`placeholder-${id}`}
+            className={`case-card case-card--locked case-card--placeholder${
+              revealed ? " is-in" : ""
+            }`}
+            style={{
+              "--card-index": levels.length + index,
+              "--card-art-position": "center",
+            } as CSSProperties}
+            aria-disabled="true"
+          >
+            <img
+              className="case-card__art"
+              src={HOMEPAGE_IMAGE}
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <span className="case-card__veil" aria-hidden="true" />
+            <span className="case-card__tags">
+              <span className="case-card__tag">
+                {unlockAt === null
+                  ? t("home.season2.soon")
+                  : t("home.final.until", { date: unlockAt })}
+              </span>
+            </span>
+            <span className="case-card__body">
+              <span className="case-card__code">{levelCode(id)}</span>
+              <span className="case-card__name">{t("home.placeholder.name")}</span>
+            </span>
+          </div>
+        ))}
         {trailer}
       </div>
 
